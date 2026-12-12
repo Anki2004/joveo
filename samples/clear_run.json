@@ -1,0 +1,180 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "stats": {
+    "postings_analysed": 72,
+    "currency": "INR",
+    "pay_period": "annual",
+    "pay_disclosed_count": 6,
+    "pay_disclosed_share": 0.083,
+    "salary_p25": 1100000,
+    "salary_median": 1275000,
+    "salary_p75": 1562500,
+    "median_age_days": 8.7,
+    "share_posted_last_14d": 0.681,
+    "top_employers": [
+      [
+        "Eurofins GSC IT DC",
+        3
+      ],
+      [
+        "Amazon",
+        3
+      ],
+      [
+        "Smiths Detection",
+        2
+      ],
+      [
+        "India\u2019s first online school",
+        2
+      ],
+      [
+        "Euromonitor",
+        2
+      ],
+      [
+        "HyrHub",
+        2
+      ],
+      [
+        "Labcorp",
+        2
+      ],
+      [
+        "JPMorganChase",
+        2
+      ]
+    ],
+    "top_skills": [
+      [
+        "SQL",
+        5,
+        0.069
+      ],
+      [
+        "Power BI",
+        2,
+        0.028
+      ],
+      [
+        "ERP",
+        2,
+        0.028
+      ],
+      [
+        "Data Science",
+        2,
+        0.028
+      ],
+      [
+        "Python",
+        2,
+        0.028
+      ],
+      [
+        "Planview",
+        2,
+        0.028
+      ],
+      [
+        "DAX",
+        1,
+        0.014
+      ],
+      [
+        "Power Query",
+        1,
+        0.014
+      ],
+      [
+        "LIMS",
+        1,
+        0.014
+      ],
+      [
+        "EngineeringAI",
+        1,
+        0.014
+      ],
+      [
+        "API",
+        1,
+        0.014
+      ],
+      [
+        "UPI",
+        1,
+        0.014
+      ],
+      [
+        "SAP",
+        1,
+        0.014
+      ],
+      [
+        "Databricks",
+        1,
+        0.014
+      ],
+      [
+        "Ind AS 109",
+        1,
+        0.014
+      ]
+    ],
+    "unique_employers": 61
+  },
+  "narrative": {
+    "summary": "Analysis of 72 postings for Data Analyst in Bangalore shows strong recent activity with 68% posted in the last 14 days. Pay data covers only part of the postings, with disclosed salaries centered around INR 1,275,000.",
+    "insights": [
+      {
+        "finding": "A total of 72 postings were analyzed with 68% posted in the last 14 days.",
+        "topic": "demand",
+        "confidence": "High",
+        "postings_behind": 72
+      },
+      {
+        "finding": "Pay data covers only part of the postings, with a median salary of INR 1,275,000.",
+        "topic": "pay",
+        "confidence": "Low",
+        "postings_behind": 6
+      },
+      {
+        "finding": "SQL is the leading skill appearing across 5 postings.",
+        "topic": "skills",
+        "confidence": "Low",
+        "postings_behind": 5
+      },
+      {
+        "finding": "Top employers include Eurofins GSC IT DC and Amazon with 3 postings each.",
+        "topic": "employers",
+        "confidence": "Low",
+        "postings_behind": 6
+      }
+    ],
+    "recommendations": {
+      "suggested_title": "Data Analyst",
+      "salary_band": "INR 1,100,000 - 1,562,500 (annual)",
+      "top_skills": [
+        "SQL",
+        "Power BI",
+        "ERP",
+        "Data Science",
+        "Python"
+      ]
+    },
+    "outlook": {
+      "rating": "Favourable",
+      "reason": "High posting recency and active employer demand create a favourable market despite limited pay disclosure."
+    }
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_fetched": 72,
+    "postings_analysed": 72,
+    "retries_used": 0,
+    "assumptions": []
+  }
+}

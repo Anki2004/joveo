@@ -1,0 +1,186 @@
+{
+  "role": "AI Engineer",
+  "location": "Bangalore, Karnataka",
+  "stats": {
+    "postings_analysed": 87,
+    "currency": "INR",
+    "pay_period": "annual",
+    "pay_disclosed_count": 10,
+    "pay_disclosed_share": 0.115,
+    "salary_p25": 2062500,
+    "salary_median": 2400000,
+    "salary_p75": 3025000,
+    "median_age_days": 12.8,
+    "share_posted_last_14d": 0.563,
+    "top_employers": [
+      [
+        "ascendion",
+        3
+      ],
+      [
+        "BSR & Co",
+        3
+      ],
+      [
+        "GE Vernova",
+        3
+      ],
+      [
+        "Gilead Sciences",
+        3
+      ],
+      [
+        "Gilead Sciences, Inc.",
+        3
+      ],
+      [
+        "Weekday AI",
+        2
+      ],
+      [
+        "Officeworks",
+        2
+      ],
+      [
+        "Top Audit Recovery Company",
+        2
+      ]
+    ],
+    "top_skills": [
+      [
+        "AI",
+        44,
+        0.506
+      ],
+      [
+        "Generative AI",
+        15,
+        0.172
+      ],
+      [
+        "Machine Learning",
+        14,
+        0.161
+      ],
+      [
+        "LLM",
+        13,
+        0.149
+      ],
+      [
+        "Python",
+        12,
+        0.138
+      ],
+      [
+        "RAG",
+        8,
+        0.092
+      ],
+      [
+        "LangGraph",
+        4,
+        0.046
+      ],
+      [
+        "Software Engineering",
+        4,
+        0.046
+      ],
+      [
+        "Prompt Engineering",
+        3,
+        0.034
+      ],
+      [
+        "Azure",
+        2,
+        0.023
+      ],
+      [
+        "LangChain",
+        2,
+        0.023
+      ],
+      [
+        "DevOps",
+        2,
+        0.023
+      ],
+      [
+        "CRM",
+        2,
+        0.023
+      ],
+      [
+        "Cloud",
+        2,
+        0.023
+      ],
+      [
+        "React",
+        2,
+        0.023
+      ]
+    ],
+    "unique_employers": 73
+  },
+  "narrative": {
+    "summary": "The market for AI Engineer roles in Bangalore, Karnataka shows active hiring with 87 postings analysed. Pay data covers only part of the postings, with 56% posted in the last 14 days indicating strong recency.",
+    "insights": [
+      {
+        "finding": "Demand is supported by 87 total postings analysed, with 56% posted in the last 14 days and a median age of 12.8 days.",
+        "topic": "demand",
+        "confidence": "High",
+        "postings_behind": 87
+      },
+      {
+        "finding": "Pay data covers only part of the postings, disclosing a median salary of INR 2,400,000 annually across the available data.",
+        "topic": "pay",
+        "confidence": "Low",
+        "postings_behind": 10
+      },
+      {
+        "finding": "AI is the leading skill appearing in 44 postings, followed closely by Generative AI in 15 postings and Machine Learning in 14 postings.",
+        "topic": "skills",
+        "confidence": "High",
+        "postings_behind": 44
+      },
+      {
+        "finding": "Hiring is distributed among 73 unique employers, with top employers including ascendion, BSR & Co, GE Vernova, and Gilead Sciences having 3 postings each.",
+        "topic": "employers",
+        "confidence": "Low",
+        "postings_behind": 3
+      }
+    ],
+    "recommendations": {
+      "suggested_title": "AI Engineer",
+      "salary_band": "INR 2,062,500 - 3,025,000 (annual)",
+      "top_skills": [
+        "AI",
+        "Generative AI",
+        "Machine Learning",
+        "LLM",
+        "Python"
+      ]
+    },
+    "outlook": {
+      "rating": "Competitive",
+      "reason": "High posting volume and strong recency are offset by low pay disclosure share across employers."
+    }
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What specific type of engineering role are you looking for?",
+      "What city and state would you like to search in?"
+    ],
+    "answers_given": [
+      "AI Engineer",
+      "Bangalore"
+    ],
+    "postings_fetched": 87,
+    "postings_analysed": 87,
+    "retries_used": 0,
+    "assumptions": []
+  }
+}

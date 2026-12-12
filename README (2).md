@@ -1,0 +1,47 @@
+# Talent Market Scout Agent
+
+LangGraph agent: hiring request → (optional clarifying pause) → search plan → Adzuna postings → batched analysis → structured market brief (JSON + Markdown).
+
+## Graph
+
+```
+START → intake ─clear─→ plan → fetch ─enough─→ dispatch ─Send×N─→ analyse_batch → brief → END
+          │unclear                    │too few & retries<2
+          ▼                           ▼
+       clarify (interrupt) → intake   broaden → fetch
+```
+
+- **Routing decisions live in the graph**: `route_after_intake` (clarify vs plan), `route_after_fetch` (broaden vs analyse).
+- **Pause**: `clarify` calls `interrupt()`; checkpointer (`MemorySaver`) stores state; `Command(resume=answers)` on the same `thread_id` resumes. Answers go back through `intake`, max 2 rounds, then proceeds with stated assumptions.
+- **Tool calling**: `search_jobs` (`@tool`, Adzuna) is bound to the model in `fetch`; model chooses calls from the plan.
+- **Numbers are computed in Python** (`scout/normalize.py`): median/quartiles, pay-disclosure share, recency, employer counts, skill counts (once per posting, aliases merged). LLM only extracts skills per posting and writes narrative from those stats.
+- **Parallel batches**: `Send` fans out 50-posting batches; results merge via a reducer. Handles >200 postings.
+- **Structured output**: all LLM steps return Pydantic models (`scout/schemas.py`), with retry + optional fallback model (`FALLBACK_LLM_MODEL`).
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env     # fill ANTHROPIC_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY
+```
+Free Adzuna key: https://developer.adzuna.com/
+
+Any LangChain provider works: set `LLM_MODEL` (e.g. `openai:gpt-4o`) and install its package.
+
+## Run
+
+```bash
+python main.py "Data Analyst, Bangalore" --out samples/clear_run
+python main.py "Engineer, Texas" --out samples/ambiguous_run     # pauses and asks
+python main.py "Engineer, Texas" --answer "Software engineer" --answer "Whole state"  # scripted
+pytest -q tests      # offline tests, fake LLM + fake API
+```
+
+## Known limitations
+- Skill extraction uses first 600 chars of each description (API truncates); skills deep in the text are missed.
+- No FX conversion: pay reported in the market's local currency only.
+- Salary unit detection is heuristic (hourly/monthly guessed from magnitude). Adzuna-predicted salaries are excluded.
+- Relevance filter is title-keyword + LLM flag; can over/under-include.
+- Search plan not shown for approval (second pause) yet.
+- `MemorySaver` is in-memory: pauses do not survive a process restart.
