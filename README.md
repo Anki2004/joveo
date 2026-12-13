@@ -33,10 +33,11 @@ Any LangChain provider works: set `LLM_MODEL` (e.g. `openai:gpt-4o`) and install
 ## Run
 
 ```bash
-streamlit run app.py
+streamlit run app.py #for testing locally on web
+
+# for testing in CLI
 python main.py "Data Analyst, Bangalore" --out samples/clear_run
 python main.py "Engineer, Texas" --out samples/ambiguous_run     # pauses and asks
-python main.py "Engineer, Texas" --answer "Software engineer" --answer "Whole state"  # scripted
 pytest -q tests      # offline tests, fake LLM + fake API
 ```
 
