@@ -33,7 +33,7 @@ Any LangChain provider works: set `LLM_MODEL` (e.g. `openai:gpt-4o`) and install
 ## Run
 
 ```bash
-streamlit run app.py #for testing locally on web
+streamlit run app.py #for testing locally on web (run this file only if you dont want to test on CLI)
 
 # for testing in CLI
 python main.py "Data Analyst, Bangalore" --out samples/clear_run
