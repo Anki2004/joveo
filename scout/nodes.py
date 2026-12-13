@@ -226,7 +226,7 @@ def brief(state):
 
 
 def render_markdown(mb: MarketBrief) -> str:
-    n, s, rn = mb.narrative, mb.stats, mb.run_notes
+    n, s = mb.narrative, mb.stats
     L = [f"# Talent Market Brief: {mb.role} — {mb.location}", "", "## Summary", n.summary, "",
          "## Key numbers (computed from postings)",
          f"- Postings analysed: **{s['postings_analysed']}** (unique employers: {s.get('unique_employers', 0)})"]
@@ -243,11 +243,5 @@ def render_markdown(mb: MarketBrief) -> str:
     r = n.recommendations
     L += ["", "## Recommendations", f"- Suggested title: **{r.suggested_title}**",
           f"- Salary band: **{r.salary_band}**", f"- Lead the JD with: {', '.join(r.top_skills)}", "",
-          "## Hiring outlook", f"**{n.outlook.rating}** — {n.outlook.reason}", "", "## Run notes"]
-    if rn.questions_asked:
-        L += [f"- Q: {q} → A: {a}" for q, a in zip(rn.questions_asked, rn.answers_given)]
-    else:
-        L.append("- No clarifying questions needed.")
-    L.append(f"- Fetched {rn.postings_fetched}, analysed {rn.postings_analysed}; broaden retries used: {rn.retries_used}")
-    L += [f"- Assumption: {a}" for a in rn.assumptions]
+          "## Hiring outlook", f"**{n.outlook.rating}** — {n.outlook.reason}"]
     return "\n".join(L)

@@ -172,3 +172,52 @@ def test_skill_space_variants_merge_but_c_stays_apart():
     assert skill_key("AutoCAD Civil 3D") == skill_key("AutoCAD Civil3D")
     assert skill_key("Power-BI") == skill_key("power bi")
     assert skill_key("C") != skill_key("C++")
+
+
+# ---- Streamlit UI: drive app.py headlessly with the same fakes ----
+def _app():
+    from pathlib import Path
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+    st.cache_resource.clear()                      # fresh graph + MemorySaver per test
+    return AppTest.from_file(str(Path(__file__).resolve().parent.parent / "app.py"), default_timeout=30)
+
+
+def test_ui_clear_request_shows_brief(monkeypatch):
+    setup(monkeypatch, [60])
+    at = _app().run()
+    at.chat_input[0].set_value("Data Analyst, Bangalore").run()
+    assert not at.exception
+    assert any("Talent Market Brief" in m.value for m in at.markdown)
+    assert all("Run notes" not in m.value for m in at.markdown)
+    assert at.text_input == []              # clear request: no clarification form
+
+
+def test_ui_pause_then_resume(monkeypatch):
+    setup(monkeypatch, [60], unclear=True)
+    at = _app().run()
+    at.chat_input[0].set_value("Engineer, Texas").run()
+    assert not at.exception
+    assert at.text_input(key="ans_0_0")
+    assert any("I need a little more detail" in m.value for m in at.markdown)
+    at.text_input(key="ans_0_0").input("Software")          # answer the clarifying question
+    at.button(key="send_answers").click().run()
+    assert not at.exception
+    assert any("Talent Market Brief" in m.value for m in at.markdown)
+    assert any("Software" in m.value for m in at.markdown)  # answer remains in the chat
+    assert any("Which kind of engineer?" in m.value for m in at.markdown)
+    assert all("Run notes" not in m.value for m in at.markdown)
+
+
+def test_ui_accepts_another_request_and_can_start_over(monkeypatch):
+    setup(monkeypatch, [60])
+    at = _app().run()
+    at.chat_input[0].set_value("Data Analyst, Bangalore").run()
+    assert not at.exception
+    at.chat_input[0].set_value("Data Analyst, Pune").run()
+    assert not at.exception
+    assert sum("Talent Market Brief" in m.value for m in at.markdown) == 2
+    assert at.button(key="start_over")
+    at.button(key="start_over").click().run()
+    assert not at.exception
+    assert not any("Talent Market Brief" in m.value for m in at.markdown)

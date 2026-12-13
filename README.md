@@ -33,11 +33,15 @@ Any LangChain provider works: set `LLM_MODEL` (e.g. `openai:gpt-4o`) and install
 ## Run
 
 ```bash
+streamlit run app.py
 python main.py "Data Analyst, Bangalore" --out samples/clear_run
 python main.py "Engineer, Texas" --out samples/ambiguous_run     # pauses and asks
 python main.py "Engineer, Texas" --answer "Software engineer" --answer "Whole state"  # scripted
 pytest -q tests      # offline tests, fake LLM + fake API
 ```
+
+The Streamlit chat keeps clarification questions, answers, and market briefs in the conversation.
+Send another request to run another search, or choose **Start over** to clear the conversation.
 
 ## Known limitations
 - Skill extraction uses first 600 chars of each description (API truncates); skills deep in the text are missed.
