@@ -21,7 +21,8 @@ START → intake ─clear─→ plan → fetch ─enough─→ dispatch ─Send�
 ## Setup
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .talent && source .talent/Scripts/activate   # for bash windows
+python -m venv .talent && source .talent/bin/activate  # for bash mac
 pip install -r requirements.txt
 cp .env.example .env     # fill ANTHROPIC_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY
 ```
